@@ -1,9 +1,11 @@
 /* ============================================================
    まぶ鯖 公式サイト スタイル
+   層構成: 1. デザイントークン / 2. ベース / 3. レイアウト・見出し /
+           4. コンポーネント / 5. ページ固有 / 6. モーション配慮
    ダークテーマを既定とし、data-theme="light" でライトテーマに切り替わる
    ============================================================ */
 
-/* ===== 🎨 1. テーマ変数 ===== */
+/* =====  1. テーマ変数 ===== */
 :root {
   --bg: #0a0f1c;
   --panel: #111a2c;
@@ -45,7 +47,7 @@
   color-scheme: light;
 }
 
-/* ===== 🧱 2. ベース ===== */
+/* =====  2. ベース ===== */
 * {
   box-sizing: border-box;
 }
@@ -57,8 +59,8 @@ html {
 body {
   margin: 0;
   color: var(--text);
-  font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", system-ui,
-    sans-serif;
+  font-family:
+    "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
   background:
@@ -108,6 +110,22 @@ a {
   padding: 0 20px;
 }
 
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 100;
+  padding: 8px 16px;
+  border-radius: 0 0 10px 10px;
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
 h1,
 h2,
 h3 {
@@ -119,7 +137,7 @@ section {
   padding: 76px 0 8px;
 }
 
-/* ===== 🧭 3. セクション見出し ===== */
+/* =====  3. セクション見出し ===== */
 .section-head {
   text-align: center;
   margin-bottom: 34px;
@@ -155,13 +173,19 @@ section {
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
 }
 
+:root[data-theme="light"] .section-head .kicker {
+  background: none;
+  -webkit-text-fill-color: #3355aa;
+  color: #3355aa;
+}
+
 .section-head p {
   color: var(--muted);
   margin: 0 auto;
   max-width: 640px;
 }
 
-/* ===== 📌 4. ヘッダー ===== */
+/* =====  4. ヘッダー ===== */
 .site-header {
   position: sticky;
   top: 0;
@@ -237,6 +261,11 @@ section {
   border-color: var(--accent);
 }
 
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
 .header-cta {
   margin-left: 2px;
 }
@@ -253,7 +282,7 @@ section {
   }
 }
 
-/* ===== 🔘 5. ボタン ===== */
+/* =====  5. ボタン ===== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -327,7 +356,7 @@ button:focus-visible {
   margin: 26px 0 8px;
 }
 
-/* ===== 🌙 6. ヒーロー ===== */
+/* =====  6. ヒーロー ===== */
 .hero {
   position: relative;
   overflow: hidden;
@@ -347,7 +376,12 @@ button:focus-visible {
   margin: 10px 0 4px;
   font-size: clamp(2.6rem, 8vw, 4.2rem);
   letter-spacing: 0.06em;
-  background: linear-gradient(92deg, var(--text) 20%, #b9ccff 70%, #8ef0dd 100%);
+  background: linear-gradient(
+    92deg,
+    var(--text) 20%,
+    #b9ccff 70%,
+    #8ef0dd 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -413,7 +447,7 @@ button:focus-visible {
   box-shadow: var(--shadow);
 }
 
-/* ===== 🃏 7. カードグリッド ===== */
+/* =====  7. カードグリッド ===== */
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -477,7 +511,7 @@ button:focus-visible {
   }
 }
 
-/* ===== 📣 8. 公式メディア ===== */
+/* =====  8. 公式メディア ===== */
 .media-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -547,7 +581,7 @@ a.media-card:hover {
   font-weight: 900;
 }
 
-/* ===== 🤝 9. 連携・補足リスト ===== */
+/* =====  9. 連携・補足リスト ===== */
 .split {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -610,7 +644,7 @@ a.media-card:hover {
   font-weight: 700;
 }
 
-/* ===== ❓ 10. FAQ ===== */
+/* =====  10. FAQ ===== */
 .faq {
   display: grid;
   gap: 12px;
@@ -637,7 +671,7 @@ a.media-card:hover {
   font-size: 0.95rem;
 }
 
-/* ===== 🎫 11. 参加パネルとフッター ===== */
+/* =====  11. 参加パネルとフッター ===== */
 .join-panel {
   padding: 48px 24px 40px;
   border: 1px solid var(--border);
@@ -700,7 +734,7 @@ a.media-card:hover {
   color: #0f766e;
 }
 
-footer {
+.site-footer {
   margin-top: 84px;
   padding: 34px 0 42px;
   border-top: 1px solid var(--border);
@@ -709,7 +743,7 @@ footer {
   text-align: center;
 }
 
-footer .f-name {
+.footer-brand {
   margin-bottom: 6px;
   font-family: "Zen Maru Gothic", sans-serif;
   font-weight: 900;
@@ -718,7 +752,14 @@ footer .f-name {
   color: var(--text);
 }
 
-footer nav {
+.footer-brand svg {
+  width: 20px;
+  height: 20px;
+  vertical-align: -3px;
+  color: var(--accent-2);
+}
+
+.footer-nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -726,15 +767,15 @@ footer nav {
   margin: 10px 0;
 }
 
-footer a {
+.site-footer a {
   text-underline-offset: 3px;
 }
 
-footer a:hover {
+.site-footer a:hover {
   color: var(--accent);
 }
 
-/* ===== ✨ 12. 表示アニメーションと 404 ===== */
+/* =====  12. 表示アニメーションと 404 ===== */
 .reveal {
   opacity: 0;
   transform: translateY(16px);
@@ -775,7 +816,11 @@ footer a:hover {
   color: var(--accent);
 }
 
-.notfound h1 {
+.notfound-lead {
+  color: var(--muted);
+}
+
+.page-notfound .notfound h1 {
   margin: 8px 0;
   font-size: clamp(2rem, 6vw, 3rem);
 }

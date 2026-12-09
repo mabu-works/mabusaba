@@ -11,8 +11,8 @@ maintainer's repositories (adopted from aegis-app/aegis-bot).
 2. **Create a branch from `main`** named `<type>/<issue-number>-<slug>`,
    e.g. `feat/12-add-event-section`, `fix/9-theme-flash`, `docs/3-readme`.
 3. **Implement and test.** Run the checks locally before opening a PR:
-   - `npm test` — unit tests for the redirect config and theme logic
-   - `npm run build` — production build (static export into `out/`)
+   - `npm test` — unit tests for the redirect config, theme logic and page structure
+   - No build step: the site is plain HTML / CSS / JavaScript served as-is
 4. **Open a pull request.** Fill in the PR template and link the issue
    with `Closes #<number>`.
 5. **Merge with "Rebase and merge"** to keep the history of `main`

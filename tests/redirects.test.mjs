@@ -9,11 +9,13 @@ const vercelJson = JSON.parse(
 );
 
 test("short links in vercel.json match the canonical list", () => {
-  const actual = vercelJson.redirects.map(({ source, destination, statusCode }) => ({
-    source,
-    destination,
-    statusCode,
-  }));
+  const actual = vercelJson.redirects.map(
+    ({ source, destination, statusCode }) => ({
+      source,
+      destination,
+      statusCode,
+    }),
+  );
   assert.deepEqual(actual, SHORT_LINKS);
 });
 

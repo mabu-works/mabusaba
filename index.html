@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>まぶ鯖 | ゆるく集まれる公開Discordコミュニティ</title>
+    <meta
+      name="description"
+      content="まぶ鯖は、自分のペースで楽しめる公開Discordコミュニティです。雑談・ゲーム・音楽・画像動画・スレッド自由。ROM専・覗くだけ・初見さん大歓迎。公式X @mabu_saba で発信中、公式noteは開設準備中です。"
+    />
+    <link rel="canonical" href="https://mabusaba.vercel.app/" />
+    <meta name="theme-color" content="#0d1026" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="まぶ鯖" />
+    <meta
+      property="og:title"
+      content="まぶ鯖 | ゆるく集まれる公開Discordコミュニティ"
+    />
+    <meta
+      property="og:description"
+      content="「なんか暇だな…」と思ったそこのあなたへ。自分のペースで楽しめる公開Discordコミュニティです。"
+    />
+    <meta property="og:url" content="https://mabusaba.vercel.app/" />
+    <meta
+      property="og:image"
+      content="https://mabusaba.vercel.app/assets/images/hero-night.webp"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@mabu_saba" />
+    <link rel="icon" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("mabusaba-theme");
+          var theme = saved === "light" || saved === "dark" ? saved : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "まぶ鯖",
+        "url": "https://mabusaba.vercel.app/",
+        "sameAs": [
+          "https://x.com/mabu_saba",
+          "https://note.com/mabu_saba",
+          "https://discord.gg/GKkW4wCAVp"
+        ]
+      }
+    </script>
+  </head>
+  <body class="page-home">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="/">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8z"
+            />
+          </svg>
+          まぶ鯖
+        </a>
+        <nav class="main-nav" aria-label="メインナビゲーション">
+          <a href="#things">できること</a>
+          <a href="#media">公式メディア</a>
+          <a href="#bot">mabubot</a>
+          <a href="#rules">安心の取り組み</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="テーマ切り替え"
+        ></button>
+        <a
+          class="btn btn-discord btn-small header-cta"
+          href="https://discord.gg/GKkW4wCAVp"
+          target="_blank"
+          rel="noopener"
+          >Discordに参加</a
+        >
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="hero">
+        <div class="wrap">
+          <svg
+            class="moon"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8z"
+            />
+          </svg>
+          <h1>まぶ鯖</h1>
+          <p class="tagline">
+            🌙 メンバー募集中！「なんか暇だな…」と思ったそこのあなたへ
+          </p>
+          <p class="lead">
+            ただ雑談するだけじゃない。いろんな人やコミュニティとつながりながら、
+            <strong>自分のペースで楽しめる公開Discordコミュニティ</strong>
+            です。
+          </p>
+          <div class="cta-row">
+            <a
+              class="btn btn-discord"
+              href="https://discord.gg/GKkW4wCAVp"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28h-.05A19.7 19.7 0 0 0 3.64 4.37C.53 9.04-.32 13.58.1 18.06a19.9 19.9 0 0 0 6.04 3.03c.24-.33.47-.67.66-1.03a12.9 12.9 0 0 1-1.04-.5c.09-.07.17-.14.25-.21a14.2 14.2 0 0 0 12 0c.08.07.17.14.25.21-.34.2-.7.36-1.05.5.2.36.42.7.66 1.03a19.8 19.8 0 0 0 6.04-3.03c.5-5.18-.84-9.68-3.59-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42c1.22 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"
+                />
+              </svg>
+              Discordに参加する
+            </a>
+            <a class="btn btn-ghost" href="#media">公式メディアを見る</a>
+          </div>
+          <div class="hero-badges">
+            <span>ROM専OK</span>
+            <span>覗くだけOK</span>
+            <span>初見さん歓迎</span>
+            <span>自分のペースでOK</span>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img
+            src="/assets/images/hero-night.webp"
+            alt="月夜の丘に集まって、チャットやゲームの話題で盛り上がる仲間たちのイラスト"
+            width="2400"
+            height="1014"
+            fetchpriority="high"
+          />
+        </figure>
+      </div>
+
+      <section id="things">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="kicker">WHAT YOU CAN DO</div>
+            <h2>まぶ鯖でできること</h2>
+            <p>
+              話したいときに、話したい分だけ。気になる話題だけ参加しても大丈夫です。
+            </p>
+          </div>
+          <div class="reveal">
+            <ul class="cards">
+              <li>
+                <div class="icon" aria-hidden="true">💬</div>
+                <h3>ゆるく雑談</h3>
+                <p>
+                  日常のひとことから深夜のゆるトークまで。無理に盛り上げなくてOKです。
+                </p>
+              </li>
+              <li>
+                <div class="icon" aria-hidden="true">🎮</div>
+                <h3>ゲーム</h3>
+                <p>一緒に遊ぶ相手探しや、好きなタイトルの情報交換に。</p>
+              </li>
+              <li>
+                <div class="icon" aria-hidden="true">🎵</div>
+                <h3>音楽</h3>
+                <p>おすすめ曲の共有や、作業のお供のプレイリスト交換など。</p>
+              </li>
+              <li>
+                <div class="icon" aria-hidden="true">🖼️</div>
+                <h3>画像・動画</h3>
+                <p>
+                  撮ったもの、作ったもの、見つけた面白いものを気軽にシェア。
+                </p>
+              </li>
+              <li>
+                <div class="icon" aria-hidden="true">🧵</div>
+                <h3>スレッドで自由に</h3>
+                <p>
+                  好きな話題はスレッドを立ててどうぞ。自分の「好き」を置ける場所があります。
+                </p>
+              </li>
+              <li>
+                <div class="icon" aria-hidden="true">🎉</div>
+                <h3>イベント開催予定</h3>
+                <p>
+                  みんなで集まれる企画を準備中。告知はDiscordと公式Xでお知らせします。
+                </p>
+              </li>
+              <li class="wide">
+                <div class="icon" aria-hidden="true">🤝</div>
+                <h3>他サーバーとの連携・交流</h3>
+                <p>
+                  コミュニティ同士のつながりも大切にしています。連携に興味のある運営者さんは、公式XのDMやDiscordで声をかけてください。
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="media">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="kicker">OFFICIAL MEDIA</div>
+            <h2>公式メディア</h2>
+            <p>
+              まぶ鯖は Discord と X で運営しています（note
+              は開設準備中）。まずは眺めるだけでもどうぞ。
+            </p>
+          </div>
+          <div class="media-cards reveal">
+            <a
+              class="media-card"
+              href="https://discord.gg/GKkW4wCAVp"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="role">本拠地</span>
+              <h3>Discord</h3>
+              <p>
+                雑談・ゲーム・イベント実施の中心地。参加は招待リンクから、いつでも自由です。
+              </p>
+              <span class="go">参加する →</span>
+            </a>
+            <a
+              class="media-card"
+              href="https://x.com/mabu_saba"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="role">拡散・速報</span>
+              <h3>公式X</h3>
+              <p>
+                メンバー募集、イベント告知、サーバーの日常を発信しています。@mabu_saba
+              </p>
+              <span class="go">フォローする →</span>
+            </a>
+            <div class="media-card">
+              <span class="role">蓄積・ガイド</span>
+              <h3>公式note</h3>
+              <p>
+                初見ガイド、ルール、イベントレポート、月刊の活動報告をまとめていく場所です。
+              </p>
+              <span class="soon">開設準備中</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="bot">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="kicker">ORIGINAL BOT</div>
+            <h2>専用Bot「mabubot」</h2>
+            <p>
+              まぶ鯖のために作られた自家製Botが、サーバーの毎日をちょっと楽しくします。
+            </p>
+          </div>
+          <div class="reveal">
+            <ul class="cards">
+              <li>
+                <div class="icon" aria-hidden="true">⭐</div>
+                <h3>XP・レベル</h3>
+                <p>
+                  活動するとXPが貯まってレベルアップ。ランキングで競うのも楽しいです。
+                </p>
+              </li>
+              <li>
+                <div class="icon" aria-hidden="true">🔢</div>
+                <h3>数当てゲーム</h3>
+                <p>ヒントを頼りに数字を当てる、つい熱くなるミニゲーム。</p>
+              </li>
+              <li>
+                <div class="icon" aria-hidden="true">🗳️</div>
+                <h3>投票・募集</h3>
+                <p>
+                  アンケートやメンバー募集を手軽に。意見集めや遊び相手探しに。
+                </p>
+              </li>
+              <li>
+                <div class="icon" aria-hidden="true">⏲️</div>
+                <h3>タイマー</h3>
+                <p>ゲームや作業のお供に使えるシンプルなタイマー機能。</p>
+              </li>
+              <li>
+                <div class="icon" aria-hidden="true">👋</div>
+                <h3>ウェルカム</h3>
+                <p>新しいメンバーを温かく迎えるウェルカムメッセージ。</p>
+              </li>
+              <li>
+                <div class="icon" aria-hidden="true">🌙</div>
+                <h3>これからも成長中</h3>
+                <p>まぶ鯖と一緒に、機能は少しずつ増えていきます。</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="rules">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="kicker">SAFE &amp; WELCOMING</div>
+            <h2>安心して楽しめる環境づくり</h2>
+            <p>みんなが気持ちよく交流できるコミュニティを目指しています。</p>
+          </div>
+          <div class="reveal">
+            <ul class="cards">
+              <li>
+                <div class="icon" aria-hidden="true">🚫</div>
+                <h3>荒らし・攻撃目的は禁止</h3>
+                <p>相手を傷つけるための参加はお断りしています。</p>
+              </li>
+              <li>
+                <div class="icon" aria-hidden="true">🛡️</div>
+                <h3>妨害行為はNG</h3>
+                <p>コミュニティの交流を妨げる行為は禁止です。</p>
+              </li>
+              <li>
+                <div class="icon" aria-hidden="true">🌱</div>
+                <h3>初見さんも参加しやすく</h3>
+                <p>
+                  「どこで話せばいいかわからない」人も大歓迎。まずは眺めるだけでもOKです。
+                </p>
+              </li>
+            </ul>
+          </div>
+          <ul class="ok-list reveal">
+            <li>ROM専でもOK</li>
+            <li>ちょっと覗くだけでもOK</li>
+            <li>気になる話題に参加するだけでもOK</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="collab">
+        <div class="wrap">
+          <div class="split reveal">
+            <div>
+              <div class="kicker">COLLABORATION</div>
+              <h2>他サーバーとの連携も！</h2>
+              <p class="split-lead">
+                まぶ鯖では、他のDiscordサーバーとの連携・交流も歓迎しています。イベントの相互告知や、コミュニティ同士の交流に興味のある運営者さんは、お気軽に声をかけてください。
+              </p>
+              <ul class="feature-list">
+                <li>
+                  <strong>連絡先</strong> ― 公式X
+                  <a
+                    href="https://x.com/mabu_saba"
+                    target="_blank"
+                    rel="noopener"
+                    >@mabu_saba</a
+                  >
+                  のDM、またはDiscord内で
+                </li>
+                <li>
+                  <strong>できること</strong> ―
+                  イベントの相互告知、交流企画の相談など
+                </li>
+              </ul>
+            </div>
+            <img
+              src="/assets/images/collab-bridge.webp"
+              alt="光の橋でつながる2つの浮島と、手を振り合う人々のイラスト"
+              width="2400"
+              height="1014"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="kicker">FAQ</div>
+            <h2>よくある質問</h2>
+          </div>
+          <div class="faq reveal">
+            <details>
+              <summary>ROM専でも大丈夫ですか？</summary>
+              <p>
+                大丈夫です。読むだけ、眺めるだけの参加も歓迎しています。話したくなったときに、話したくなった分だけどうぞ。
+              </p>
+            </details>
+            <details>
+              <summary>Discordを使うのが初めてです</summary>
+              <p>
+                初見さんも参加しやすい環境を目指しています。招待リンクから参加して、まずは雰囲気を眺めてみてください。分からないことは気軽に聞いてください。
+              </p>
+            </details>
+            <details>
+              <summary>参加にお金はかかりますか？</summary>
+              <p>
+                かかりません。公開コミュニティとして、誰でも無料で参加できます。
+              </p>
+            </details>
+            <details>
+              <summary>他のサーバーと連携したいです</summary>
+              <p>
+                歓迎しています。公式X（@mabu_saba）のDMか、Discord内で運営に声をかけてください。
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="join">
+        <div class="wrap">
+          <div class="join-panel reveal">
+            <svg
+              class="moon-big"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8z"
+              />
+            </svg>
+            <h2>まずは気軽に遊びに来てください</h2>
+            <p>
+              参加は招待リンクから。下のボタン、またはリンクのコピーでどうぞ。
+            </p>
+            <div class="cta-row">
+              <a
+                class="btn btn-discord"
+                href="https://discord.gg/GKkW4wCAVp"
+                target="_blank"
+                rel="noopener"
+                >Discordで参加する</a
+              >
+              <a
+                class="btn btn-x"
+                href="https://x.com/mabu_saba"
+                target="_blank"
+                rel="noopener"
+                >公式Xを見る</a
+              >
+            </div>
+            <div class="invite-box">
+              <span class="invite-url">discord.gg/GKkW4wCAVp</span>
+              <button class="btn btn-copy" type="button" id="copyInviteBtn">
+                招待リンクをコピー
+              </button>
+            </div>
+            <p
+              class="copy-feedback"
+              id="copyFeedback"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="footer-brand">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8z"
+            />
+          </svg>
+          まぶ鯖
+        </p>
+        <p>自分のペースで楽しめる、公開Discordコミュニティ。</p>
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <a href="https://discord.gg/GKkW4wCAVp" target="_blank" rel="noopener"
+            >Discord</a
+          >
+          <a href="https://x.com/mabu_saba" target="_blank" rel="noopener"
+            >公式X @mabu_saba</a
+          >
+          <a href="#media">公式note（開設準備中）</a>
+          <a href="#things">できること</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <p>© <span id="currentYear">2026</span> まぶ鯖</p>
+      </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+  </body>
+</html>

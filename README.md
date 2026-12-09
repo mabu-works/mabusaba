@@ -1,13 +1,13 @@
 # まぶ鯖 公式サイト
 
-Discordコミュニティ「まぶ鯖」の公式サイトです。Next.js で構築し、Vercel で公開します。
+Discordコミュニティ「まぶ鯖」の公式サイトです。素の HTML / CSS / JavaScript で構築し、Vercel で公開します（ビルド不要）。
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | v1.0.0 |
+| バージョン | v1.1.0 |
 | 状態 | 公開中 |
 | 稼働先 | https://mabusaba.vercel.app/ |
-| 実装 | Next.js 15（React 19、TypeScript、静的書き出し） |
+| 実装 | HTML / CSS / JavaScript（素の、ビルドなし） |
 | 更新履歴 | [CHANGELOG.md](CHANGELOG.md) |
 
 ## 📖 概要
@@ -26,40 +26,39 @@ Discordコミュニティ「まぶ鯖」の公式サイトです。Next.js で�
 
 リポジトリのルートで `vercel deploy --prod` を実行してデプロイします。`main` への push では自動デプロイされません。
 
-独自ドメインは当面使いません。将来使う場合は、Vercel プロジェクトの **Domains** から追加し、`lib/site.mjs` の `SITE_URL` と `public/sitemap.xml`、`public/robots.txt` の URL もドメイン側へ差し替えてください。
+独自ドメインは当面使いません。将来使う場合は、Vercel プロジェクトの **Domains** から追加し、`lib/site.mjs` の `SITE_URL` と `sitemap.xml`、`robots.txt` の URL もドメイン側へ差し替えてください。
 
 ### ローカル確認
 
 ```bash
-npm install
-npm run dev
-# http://localhost:3000 を開く
+python3 -m http.server 8000
+# http://localhost:8000 を開く
 ```
 
 ### テスト
 
 ```bash
-npm test        # 短縮リンク設定とテーマロジックの単体テスト
-npm run build   # 本番ビルド（out/ へ静的書き出し）
+npm test        # 短縮リンク設定・テーマロジック・ページ構造の単体テスト
 ```
+
+### コード整形
+
+整形基準は Prettier（デフォルト設定、`.prettierrc.json`）です。
 
 ## 📁 ファイル構成
 
 ```
-app/layout.tsx            メタデータ / フォント / 共通レイアウト
-app/page.tsx              トップページ（全セクション）
-app/not-found.tsx         404ページ
-app/globals.css           スタイル（ダーク / ライトの2テーマ）
-components/ClientParts.tsx  招待リンクコピー / スクロール表示 / テーマ切替 / 年表示
-components/icons.tsx      SVGアイコン（三日月 / Discord）
-lib/site.mjs              サイト共通の URL・名称と短縮リンクの正本リスト
-lib/theme.mjs             テーマ初期化・切り替えの純粋ロジック
-public/assets/images/     ヒーロー・連携セクションのイラスト（WebP）
-public/favicon.svg        三日月ファビコン
-public/robots.txt / public/sitemap.xml
-tests/                    node:test による単体テスト
-vercel.json               短縮リンク（/discord /x /note）+ セキュリティヘッダー + キャッシュ
-next.config.mjs           静的書き出し（output: "export"）
+index.html          トップページ（全セクション）
+404.html            404ページ
+css/style.css       スタイル（層構成、ダーク / ライトの2テーマ）
+js/common.js        共通土台（テーマ切替 / 招待リンクコピー / スクロール表示 / 年表示）
+lib/site.mjs        サイト共通の URL・名称と短縮リンクの正本リスト
+lib/theme.mjs       テーマ初期化・切り替えの純粋ロジック（テスト対象）
+assets/images/      ヒーロー・連携セクションのイラスト（WebP）
+favicon.svg         三日月ファビコン
+robots.txt / sitemap.xml
+tests/              node:test による単体テスト
+vercel.json         短縮リンク（/discord /x /note）+ セキュリティヘッダー + キャッシュ
 ```
 
 ## 🔗 関連
