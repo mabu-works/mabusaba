@@ -22,6 +22,8 @@
   --wrap: 1080px;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --bar-bg: rgba(10, 15, 28, 0.82);
+  /* 🌊 波紋ホバーの色（夜の海テーマ） */
+  --ripple: rgba(142, 240, 221, 0.32);
   /* 🔁 互換エイリアス（インラインスタイル等から参照される名前） */
   --bg-2: #182642;
   --ink: #ecf1f8;
@@ -41,6 +43,8 @@
   --ok: #34c759;
   --shadow: 0 8px 24px rgba(30, 50, 90, 0.1);
   --bar-bg: rgba(243, 245, 250, 0.88);
+  /* 🌊 波紋ホバーの色（ライトテーマ） */
+  --ripple: rgba(15, 118, 110, 0.22);
   --bg-2: #edf1f8;
   --ink: #17263e;
   --line: #d5dfec;
@@ -166,11 +170,17 @@ section {
   position: absolute;
   left: 50%;
   bottom: 0;
-  transform: translateX(-50%);
+  /* 🌊 reveal で見出しが現れたら、アクセントバーが横に伸びる */
+  transform: translateX(-50%) scaleX(0);
+  transition: transform 0.8s ease 0.15s;
   width: 52px;
   height: 4px;
   border-radius: 2px;
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.section-head.in h2::after {
+  transform: translateX(-50%) scaleX(1);
 }
 
 :root[data-theme="light"] .section-head .kicker {
@@ -382,6 +392,9 @@ button:focus-visible {
     #b9ccff 70%,
     #8ef0dd 100%
   );
+  /* 🌕 月明かりの光が流れるよう、グラデーションを横に広げて JS で位置を動かす */
+  background-size: 220% 100%;
+  background-position: 50% 50%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -390,6 +403,9 @@ button:focus-visible {
 
 :root[data-theme="light"] .hero h1 {
   background: linear-gradient(92deg, #17263e 20%, #3355aa 70%, #0f766e 100%);
+  /* ⚠️ background の再宣言で size / position が初期化されるため、明示し直す */
+  background-size: 220% 100%;
+  background-position: 50% 50%;
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -775,6 +791,164 @@ a.media-card:hover {
   color: var(--accent);
 }
 
+/* ===== 🌊 夜の海テーマの演出（v1.2.0） ===== */
+
+/* 📊 スクロール進捗バー（上部に細く、JS が scaleX で伸ばす） */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* 🎬 ページ入場（全体はふわりと、本体は下から少し） */
+body {
+  animation: pageIn 0.45s ease both;
+}
+
+main {
+  animation: riseIn 0.55s ease both;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* 🚪 内部リンク遷移時のフェードアウト（JS が .page-leaving を付ける） */
+body.page-leaving {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+/* 🎨 テーマ切り替えの間だけ、色の遷移を有効にする */
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    color 0.45s ease,
+    fill 0.45s ease,
+    stroke 0.45s ease,
+    box-shadow 0.45s ease !important;
+}
+
+/* ✨ 星空と泡のキャンバス（ヒーロー背景、JS が描く） */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero .wrap,
+.hero-figure {
+  position: relative;
+  z-index: 1;
+}
+
+/* 🌙 月が水面のように緩やかに揺れる */
+.hero .moon {
+  animation: moonFloat 7s ease-in-out infinite;
+}
+
+.join-panel .moon-big {
+  animation: moonFloat 8s ease-in-out infinite;
+}
+
+@keyframes moonFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* 🌊 ヒーロー下端の波（2層がゆっくり横に流れる） */
+.hero-waves {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 44px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-waves .wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+}
+
+.hero-waves .wave path {
+  fill: var(--bg);
+}
+
+.hero-waves .wave-back {
+  opacity: 0.35;
+  animation: waveSlide 26s linear infinite reverse;
+}
+
+.hero-waves .wave-front {
+  animation: waveSlide 16s linear infinite;
+}
+
+@keyframes waveSlide {
+  to {
+    /* 📏 波形の周期（720単位 = SVG幅の25%）ぶんずらして継ぎ目なく回す */
+    transform: translateX(-25%);
+  }
+}
+
+/* 💧 波紋ホバー（JS が .ripple-host と .ripple-ink を付ける） */
+.ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-ink {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ripple) 0%, transparent 65%);
+  transform: translate(-50%, -50%) scale(0);
+  animation: rippleWave 0.7s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleWave {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
 /* ===== 🎬 表示アニメーションと 404 ===== */
 .reveal {
   opacity: 0;
@@ -800,6 +974,26 @@ a.media-card:hover {
   }
   .btn,
   a.media-card {
+    transition: none;
+  }
+  /* 🌙 動きを控える設定では、夜の海の演出も全て止める */
+  body,
+  main {
+    animation: none;
+  }
+  body.page-leaving {
+    transition: none;
+  }
+  .hero .moon,
+  .join-panel .moon-big,
+  .hero-waves .wave {
+    animation: none;
+  }
+  .hero-canvas {
+    display: none;
+  }
+  .section-head h2::after {
+    transform: translateX(-50%) scaleX(1);
     transition: none;
   }
 }

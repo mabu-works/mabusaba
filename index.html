@@ -66,6 +66,7 @@
   </head>
   <body class="page-home">
     <a class="skip-link" href="#main">本文へスキップ</a>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <!-- 🧭 ヘッダー -->
     <header class="site-header">
@@ -104,6 +105,7 @@
     <!-- 📄 メインコンテンツ -->
     <main id="main">
       <div class="hero">
+        <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
         <div class="wrap">
           <svg
             class="moon"
@@ -115,8 +117,8 @@
               d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8z"
             />
           </svg>
-          <h1>まぶ鯖</h1>
-          <p class="tagline">
+          <h1 data-parallax="8">まぶ鯖</h1>
+          <p class="tagline" data-parallax="5">
             🌙 メンバー募集中！「なんか暇だな…」と思ったそこのあなたへ
           </p>
           <p class="lead">
@@ -147,7 +149,7 @@
             <span>自分のペースでOK</span>
           </div>
         </div>
-        <figure class="hero-figure">
+        <figure class="hero-figure" data-parallax="-5">
           <img
             src="/assets/images/hero-night.webp"
             alt="月夜の丘に集まって、チャットやゲームの話題で盛り上がる仲間たちのイラスト"
@@ -156,6 +158,26 @@
             fetchpriority="high"
           />
         </figure>
+        <div class="hero-waves" aria-hidden="true">
+          <svg
+            class="wave wave-back"
+            viewBox="0 0 2880 60"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <path
+              d="M0 38 Q360 20 720 38 T1440 38 T2160 38 T2880 38 V60 H0 Z"
+            />
+          </svg>
+          <svg
+            class="wave wave-front"
+            viewBox="0 0 2880 60"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <path d="M0 32 Q360 8 720 32 T1440 32 T2160 32 T2880 32 V60 H0 Z" />
+          </svg>
+        </div>
       </div>
 
       <!-- 🎮 まぶ鯖でできること -->

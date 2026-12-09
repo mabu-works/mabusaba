@@ -22,7 +22,7 @@ test("the top page uses semantic landmarks in order", () => {
 
 test("the top page has a skip link and a single h1", () => {
   assert.ok(indexHtml.includes('class="skip-link"'));
-  assert.equal((indexHtml.match(/<h1>/g) || []).length, 1);
+  assert.equal((indexHtml.match(/<h1[\s>]/g) || []).length, 1);
 });
 
 test("the pages load the shared foundation and no Next.js assets", () => {

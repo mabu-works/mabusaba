@@ -2,13 +2,13 @@
 
 Discordコミュニティ「まぶ鯖」の公式サイトです。素の HTML / CSS / JavaScript で構築し、Vercel で公開します（ビルド不要）。
 
-| 項目 | 内容 |
-|---|---|
-| バージョン | v1.1.0 |
-| 状態 | 公開中 |
-| 稼働先 | https://mabusaba.vercel.app/ |
-| 実装 | HTML / CSS / JavaScript（素の、ビルドなし） |
-| 更新履歴 | [CHANGELOG.md](CHANGELOG.md) |
+| 項目       | 内容                                        |
+| ---------- | ------------------------------------------- |
+| バージョン | v1.2.0                                      |
+| 状態       | 公開中                                      |
+| 稼働先     | https://mabusaba.vercel.app/                |
+| 実装       | HTML / CSS / JavaScript（素の、ビルドなし） |
+| 更新履歴   | [CHANGELOG.md](CHANGELOG.md)                |
 
 ## 📖 概要
 
@@ -51,7 +51,7 @@ npm test        # 短縮リンク設定・テーマロジック・ページ構�
 index.html          トップページ（全セクション）
 404.html            404ページ
 css/style.css       スタイル（層構成、ダーク / ライトの2テーマ）
-js/common.js        共通土台（テーマ切替 / 招待リンクコピー / スクロール表示 / 年表示）
+js/common.js        共通土台（テーマ切替 / 招待リンクコピー / スクロール表示 / 年表示 / 夜の海テーマの演出）
 lib/site.mjs        サイト共通の URL・名称と短縮リンクの正本リスト
 lib/theme.mjs       テーマ初期化・切り替えの純粋ロジック（テスト対象）
 assets/images/      ヒーロー・連携セクションのイラスト（WebP）
