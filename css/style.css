@@ -1,11 +1,11 @@
 /* ============================================================
-   まぶ鯖 公式サイト スタイル
-   層構成: 1. デザイントークン / 2. ベース / 3. レイアウト・見出し /
-           4. コンポーネント / 5. ページ固有 / 6. モーション配慮
+   🎨 まぶ鯖 公式サイト スタイル
+   層構成: デザイントークン / ベース / レイアウト・見出し /
+           コンポーネント / ページ固有 / モーション配慮
    ダークテーマを既定とし、data-theme="light" でライトテーマに切り替わる
    ============================================================ */
 
-/* =====  1. テーマ変数 ===== */
+/* ===== 🎨 テーマ変数 ===== */
 :root {
   --bg: #0a0f1c;
   --panel: #111a2c;
@@ -22,7 +22,7 @@
   --wrap: 1080px;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --bar-bg: rgba(10, 15, 28, 0.82);
-  /* 互換エイリアス（インラインスタイル等から参照される名前） */
+  /* 🔁 互換エイリアス（インラインスタイル等から参照される名前） */
   --bg-2: #182642;
   --ink: #ecf1f8;
   --line: #263650;
@@ -47,7 +47,7 @@
   color-scheme: light;
 }
 
-/* =====  2. ベース ===== */
+/* ===== 🧱 ベース ===== */
 * {
   box-sizing: border-box;
 }
@@ -137,7 +137,7 @@ section {
   padding: 76px 0 8px;
 }
 
-/* =====  3. セクション見出し ===== */
+/* ===== 🏷️ セクション見出し ===== */
 .section-head {
   text-align: center;
   margin-bottom: 34px;
@@ -185,7 +185,7 @@ section {
   max-width: 640px;
 }
 
-/* =====  4. ヘッダー ===== */
+/* ===== 🧭 ヘッダー ===== */
 .site-header {
   position: sticky;
   top: 0;
@@ -282,7 +282,7 @@ section {
   }
 }
 
-/* =====  5. ボタン ===== */
+/* ===== 🔘 ボタン ===== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -356,7 +356,7 @@ button:focus-visible {
   margin: 26px 0 8px;
 }
 
-/* =====  6. ヒーロー ===== */
+/* ===== 🌟 ヒーロー ===== */
 .hero {
   position: relative;
   overflow: hidden;
@@ -447,7 +447,7 @@ button:focus-visible {
   box-shadow: var(--shadow);
 }
 
-/* =====  7. カードグリッド ===== */
+/* ===== 🗂️ カードグリッド ===== */
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -511,7 +511,7 @@ button:focus-visible {
   }
 }
 
-/* =====  8. 公式メディア ===== */
+/* ===== 📣 公式メディア ===== */
 .media-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -581,7 +581,7 @@ a.media-card:hover {
   font-weight: 900;
 }
 
-/* =====  9. 連携・補足リスト ===== */
+/* ===== 🔗 連携・補足リスト ===== */
 .split {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -644,7 +644,7 @@ a.media-card:hover {
   font-weight: 700;
 }
 
-/* =====  10. FAQ ===== */
+/* ===== ❓ FAQ ===== */
 .faq {
   display: grid;
   gap: 12px;
@@ -671,7 +671,7 @@ a.media-card:hover {
   font-size: 0.95rem;
 }
 
-/* =====  11. 参加パネルとフッター ===== */
+/* ===== 🤝 参加パネルとフッター ===== */
 .join-panel {
   padding: 48px 24px 40px;
   border: 1px solid var(--border);
@@ -775,7 +775,7 @@ a.media-card:hover {
   color: var(--accent);
 }
 
-/* =====  12. 表示アニメーションと 404 ===== */
+/* ===== 🎬 表示アニメーションと 404 ===== */
 .reveal {
   opacity: 0;
   transform: translateY(16px);

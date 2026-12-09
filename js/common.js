@@ -1,7 +1,7 @@
 "use strict";
 
 // ============================================================
-// まぶ鯖 公式サイト 共通土台（common.js）
+// 🌐 まぶ鯖 公式サイト 共通土台（common.js）
 // テーマ切り替え / 招待リンクコピー / スクロール表示 / 年表示。
 // テーマの解釈規則は lib/theme.mjs（テスト対象）と同一に保つ。
 // ============================================================
@@ -14,7 +14,9 @@
   var SUN_SVG =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 
-  // テーマ切り替え（ダーク / ライト）
+  // ------------------------------------------
+  // 🎨 テーマ切り替え（ダーク / ライト）
+  // ------------------------------------------
   function initTheme() {
     var root = document.documentElement;
     var btn = document.getElementById("themeToggle");
@@ -31,12 +33,14 @@
       try {
         localStorage.setItem(THEME_KEY, next);
       } catch (e) {
-        /* 保存に失敗しても、今回の切り替え自体は有効 */
+        /* ⚠️ 保存に失敗しても、今回の切り替え自体は有効 */
       }
     });
   }
 
-  // 招待リンクのコピーボタン
+  // ------------------------------------------
+  // 💬 招待リンクのコピーボタン
+  // ------------------------------------------
   function initCopyInvite() {
     var btn = document.getElementById("copyInviteBtn");
     var feedback = document.getElementById("copyFeedback");
@@ -55,7 +59,7 @@
         showFeedback("招待リンクをコピーしました");
         return;
       } catch (e) {
-        /* Clipboard API が使えない環境向けのフォールバックへ進む */
+        /* ⚠️ Clipboard API が使えない環境向けのフォールバックへ進む */
       }
       var textarea = document.createElement("textarea");
       textarea.value = INVITE_URL;
@@ -75,7 +79,9 @@
     });
   }
 
-  // スクロールでセクションをふわりと表示
+  // ------------------------------------------
+  // ✨ スクロールでセクションをふわりと表示
+  // ------------------------------------------
   function initReveal() {
     var targets = document.querySelectorAll(".reveal");
     if (!("IntersectionObserver" in window) || targets.length === 0) {
@@ -100,7 +106,9 @@
     });
   }
 
-  // フッターの年表示
+  // ------------------------------------------
+  // 📅 フッターの年表示
+  // ------------------------------------------
   function initYear() {
     var el = document.getElementById("currentYear");
     if (el) el.textContent = String(new Date().getFullYear());
