@@ -3,9 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { SHORT_LINKS } from "../lib/site.mjs";
 
-// ------------------------------------------------------------
-// vercel.json の読み込み（テスト対象は本番の転送・ヘッダー設定そのもの）
-// ------------------------------------------------------------
+// ⚙️ vercel.json の読み込み（テスト対象は本番の転送・ヘッダー設定そのもの）
 const vercelJson = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
 
 test("short links in vercel.json match the canonical list", () => {

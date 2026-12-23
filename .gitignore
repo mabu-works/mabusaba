@@ -1,11 +1,11 @@
-# Dependencies
+# 🏗️ Dependencies
 node_modules/
 
-# Local environment and Vercel linkage
+# 💡 Local environment and Vercel linkage
 .env*
 .vercel
 
-# Misc
+# 💡 Misc
 .DS_Store
 *.log
 dist/

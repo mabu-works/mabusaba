@@ -27,9 +27,7 @@ test("nextTheme toggles between dark and light", () => {
   assert.equal(nextTheme(null), "light");
 });
 
-// ------------------------------------------------------------
-// 初期化スクリプトを疑似 DOM で実行し、resolveInitialTheme と同じ結果になるか確認する
-// ------------------------------------------------------------
+// 🧪 初期化スクリプトを疑似 DOM で実行し、resolveInitialTheme と同じ結果になるか確認する
 function runInitScript(saved, { throws = false } = {}) {
   const attrs = {};
   const sandbox = {

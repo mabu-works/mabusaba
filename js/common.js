@@ -1,12 +1,10 @@
 "use strict";
 
-// ============================================================
 // 🌐 まぶ鯖 公式サイト 共通土台（common.js）
 // テーマ切り替え / 招待リンクコピー / スクロール表示 / 年表示。
 // v1.2.0 から夜の海テーマの演出（星空と泡 / 月明かり / 波紋 /
 // 進捗バー / ページ遷移）もここに集約する。
 // テーマの解釈規則は lib/theme.mjs（テスト対象）と同一に保つ。
-// ============================================================
 
 (function () {
   var THEME_KEY = "mabusaba-theme";
@@ -16,16 +14,12 @@
   var SUN_SVG =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 
-  // ---------------------------
   // 🌙 動きを控える設定かどうか
-  // ---------------------------
   function prefersReducedMotion() {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
-  // ------------------------------------
   // 🎨 テーマ切り替え（ダーク / ライト）
-  // ------------------------------------
   function initTheme() {
     var root = document.documentElement;
     var btn = document.getElementById("themeToggle");
@@ -36,9 +30,7 @@
     render();
     btn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      // ---------------------------------------------------------
       // 🌗 切り替えの間だけ色の遷移を効かせ、なめらかに移ろわせる
-      // ---------------------------------------------------------
       if (!prefersReducedMotion()) {
         root.classList.add("theme-anim");
         window.setTimeout(function () {
@@ -50,16 +42,12 @@
       try {
         localStorage.setItem(THEME_KEY, next);
       } catch (e) {
-        // ---------------------------------------------
         // ⚠️ 保存に失敗しても、今回の切り替え自体は有効
-        // ---------------------------------------------
       }
     });
   }
 
-  // ---------------------------
   // 💬 招待リンクのコピーボタン
-  // ---------------------------
   function initCopyInvite() {
     var btn = document.getElementById("copyInviteBtn");
     var feedback = document.getElementById("copyFeedback");
@@ -78,9 +66,7 @@
         showFeedback("招待リンクをコピーしました");
         return;
       } catch (e) {
-        // ---------------------------------------------------------
         // ⚠️ Clipboard API が使えない環境向けのフォールバックへ進む
-        // ---------------------------------------------------------
       }
       var textarea = document.createElement("textarea");
       textarea.value = INVITE_URL;
@@ -98,9 +84,7 @@
     });
   }
 
-  // ---------------------------------------
   // ✨ スクロールでセクションをふわりと表示
-  // ---------------------------------------
   function initReveal() {
     var targets = document.querySelectorAll(".reveal");
     if (!("IntersectionObserver" in window) || targets.length === 0) {
@@ -125,24 +109,18 @@
     });
   }
 
-  // -------------------
   // 📅 フッターの年表示
-  // -------------------
   function initYear() {
     var el = document.getElementById("currentYear");
     if (el) el.textContent = String(new Date().getFullYear());
   }
 
-  // ---------------------
   // 📊 スクロール進捗バー
-  // ---------------------
   function initScrollProgress() {
     var bar = document.getElementById("scrollProgress");
     if (!bar) return;
     var ticking = false;
-    // ---------------------------------------------------
     // 📏 ページ全体に対する読み進み具合をバーの伸びにする
-    // ---------------------------------------------------
     function update() {
       ticking = false;
       var max = document.documentElement.scrollHeight - window.innerHeight;
@@ -163,13 +141,9 @@
     update();
   }
 
-  // ---------------------------------------
   // 🚪 ページ遷移フェード（内部リンクのみ）
-  // ---------------------------------------
   function initPageTransitions() {
-    // ------------------------------------------------------------
     // 🔙 戻る / 進むでキャッシュから戻ったら、退場状態を必ず解除する
-    // ------------------------------------------------------------
     window.addEventListener("pageshow", function () {
       document.body.classList.remove("page-leaving");
     });
@@ -196,9 +170,7 @@
         return;
       }
       if (url.origin !== window.location.origin) return;
-      // ------------------------------------------------------------
       // ⚓ 同一ページ内リンク（アンカー等）は通常のスクロールに任せる
-      // ------------------------------------------------------------
       if (url.pathname === window.location.pathname) return;
       event.preventDefault();
       document.body.classList.add("page-leaving");
@@ -208,18 +180,14 @@
     });
   }
 
-  // -------------------------------------------
   // ✨ 星空と泡の粒子（ヒーロー背景キャンバス）
-  // -------------------------------------------
   function initHeroSea() {
     var hero = document.querySelector(".hero");
     var canvas = document.getElementById("heroCanvas");
     if (!hero || !canvas || prefersReducedMotion()) return;
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
-    // --------------------------
-    // 上限 1.5（描画負荷の抑制）
-    // --------------------------
+    // 🎨 上限 1.5（描画負荷の抑制）
     var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     var width = 0;
     var height = 0;
@@ -229,9 +197,7 @@
     var heroVisible = true;
     var rafId = null;
 
-    // ---------------------------------------------------------
     // 🫧 泡を1つ作る（anywhere のときは画面内の任意の高さから）
-    // ---------------------------------------------------------
     function newBubble(anywhere) {
       return {
         x: Math.random() * width,
@@ -242,9 +208,7 @@
       };
     }
 
-    // -------------------------------------------
     // 📐 ヒーローの大きさに合わせて粒子を作り直す
-    // -------------------------------------------
     function build() {
       width = hero.clientWidth;
       height = hero.clientHeight;
@@ -269,9 +233,7 @@
       }
     }
 
-    // ---------------------------
     // 🎞️ 星の瞬きと泡の上昇を描く
-    // ---------------------------
     function frame(now) {
       if (!running) return;
       ctx.clearRect(0, 0, width, height);
@@ -326,9 +288,7 @@
       },
       { passive: true },
     );
-    // ---------------------------------------
     // 👁️ ヒーローが画面外に出たら描画を止める
-    // ---------------------------------------
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(
         function (entries) {
@@ -355,15 +315,11 @@
     });
   }
 
-  // -------------------------------------------------
   // 🌕 月明かりグラデーションとヒーローのパララックス
-  // -------------------------------------------------
   function initHeroParallax() {
     var hero = document.querySelector(".hero");
     if (!hero || prefersReducedMotion()) return;
-    // -------------------------------------------------------
     // 🖱️ マウス操作の環境でのみ有効（タッチ・小画面では無効）
-    // -------------------------------------------------------
     if (!window.matchMedia("(pointer: fine)").matches) return;
     var layers = hero.querySelectorAll("[data-parallax]");
     var title = hero.querySelector("h1");
@@ -376,9 +332,7 @@
     var running = false;
     var rafId = null;
 
-    // -----------------------------------------------
     // 🎞️ 目標値へ補間で寄せながら、光と奥行きを動かす
-    // -----------------------------------------------
     function loop(now) {
       if (!running) return;
       currentX += (targetX - currentX) * 0.06;
@@ -393,9 +347,7 @@
           "px,0)";
       });
       if (title) {
-        // -------------------------------------------------------
         // 🌊 マウスに寄りつつ、放っておいてもゆっくり漂う月明かり
-        // -------------------------------------------------------
         var drift = Math.sin(now / 4500) * 10;
         lightCurrent += (lightTarget + drift - lightCurrent) * 0.05;
         title.style.backgroundPosition = lightCurrent.toFixed(2) + "% 50%";
@@ -432,9 +384,7 @@
       targetY = 0;
       lightTarget = 50;
     });
-    // -----------------------------------------
     // 👁️ ヒーローが見えている間だけループを回す
-    // -----------------------------------------
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(
         function (entries) {
@@ -453,18 +403,14 @@
     }
   }
 
-  // -------------------------------
   // 💧 波紋ホバー（カードとボタン）
-  // -------------------------------
   function initRipple() {
     if (prefersReducedMotion()) return;
     var targets = document.querySelectorAll(".btn, a.media-card, .cards li, .feature-list li");
     targets.forEach(function (el) {
       el.classList.add("ripple-host");
       var last = 0;
-      // ----------------------------------------------------------
       // 🌊 指した位置から波紋を1つ広げる（連打は 250ms に1回まで）
-      // ----------------------------------------------------------
       function spawn(event) {
         var now = Date.now();
         if (now - last < 250) return;
@@ -481,9 +427,7 @@
           ink.remove();
         });
         el.appendChild(ink);
-        // ------------------------------------------------------
         // ⚠️ animationend が来ない環境でも残らないよう保険で除去
-        // ------------------------------------------------------
         window.setTimeout(function () {
           if (ink.parentNode) ink.remove();
         }, 900);
