@@ -21,8 +21,8 @@ test("the top page has a skip link and a single h1", () => {
 
 test("the pages load the shared foundation and no Next.js assets", () => {
   for (const html of [indexHtml, notFoundHtml]) {
-    assert.ok(html.includes('src="js/common.js"'));
-    assert.ok(html.includes('href="css/style.css"'));
+    assert.ok(html.includes('src="/js/common.js"'));
+    assert.ok(html.includes('href="/css/style.css"'));
     assert.ok(!html.includes("_next"), "Next.js assets must not be referenced");
   }
 });

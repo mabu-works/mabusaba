@@ -3,6 +3,7 @@ node_modules/
 
 # 💡 Local environment and Vercel linkage
 .env*
+!.env.example
 .vercel
 
 # 💡 Misc

@@ -39,6 +39,7 @@ python3 -m http.server 8000
 
 ```bash
 npm test        # 短縮リンク設定・テーマロジック・ページ構造の単体テスト
+npm run check   # 静的確認（構文・内部リンク・秘密情報パターン）
 ```
 
 ### コード整形
@@ -58,6 +59,7 @@ assets/images/      ヒーロー・連携セクションのイラスト（WebP�
 favicon.svg         三日月ファビコン
 robots.txt / sitemap.xml
 tests/              node:test による単体テスト
+scripts/check.mjs   静的確認（構文・内部リンク・sitemap・秘密情報パターン）
 vercel.json         短縮リンク（/discord /x /note）+ セキュリティヘッダー + キャッシュ
 ```
 
