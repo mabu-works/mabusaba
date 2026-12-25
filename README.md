@@ -1,71 +1,77 @@
-# まぶ鯖 公式サイト
+# Mabu Saba Official Site
 
-Discordコミュニティ「まぶ鯖」の公式サイトです。素の HTML / CSS / JavaScript で構築し、Vercel で公開します（ビルド不要）。
+[English](README.md) | [日本語](README.ja.md)
 
-| 項目       | 内容                                        |
-| ---------- | ------------------------------------------- |
-| バージョン | v1.2.0                                      |
-| 状態       | 公開中                                      |
-| 稼働先     | https://mabusaba.vercel.app/                |
-| 実装       | HTML / CSS / JavaScript（素の、ビルドなし） |
-| 更新履歴   | [CHANGELOG.md](CHANGELOG.md)                |
+The official site of the Discord community "Mabu Saba" (まぶ鯖). Built with plain HTML / CSS / JavaScript and published on Vercel (no build step).
 
-## 📖 概要
+| Item | Details |
+| --- | --- |
+| Version | v1.2.0 |
+| Status | Live |
+| URL | https://mabusaba.vercel.app/ |
+| Implementation | Plain HTML / CSS / JavaScript (no build) |
+| Changelog | [CHANGELOG.md](CHANGELOG.md) |
 
-セクション: ヒーロー / できること / 公式メディア（Discord・X・note）/ mabubot紹介 / 安心の取り組み / 他サーバー連携 / FAQ / 参加
+## 📖 Overview
 
-## 📝 使い方
+Sections: Hero / What you can do / Official media (Discord, X, note) / mabubot introduction / Safety efforts / Links with other servers / FAQ / Join
 
-### 公開（Vercel）
+## 📝 Usage
 
-- プロジェクト: Vercel（個人アカウント i-mabu、Hobby プラン）の `mabusaba`
-- 本番 URL: [mabusaba.vercel.app](https://mabusaba.vercel.app/)
-- デプロイは CLI のみです（2026-11-20 の決定で、全プロジェクトで GitHub 連携を解除済み）
+### Publishing (Vercel)
 
-#### 通常の更新
+- Project: `mabusaba` on Vercel (personal account i-mabu, Hobby plan)
+- Production URL: [mabusaba.vercel.app](https://mabusaba.vercel.app/)
+- Deployment is CLI-only (GitHub integration was disconnected for all projects by a decision on 2026-11-20)
 
-リポジトリのルートで `vercel deploy --prod` を実行してデプロイします。`main` への push では自動デプロイされません。
+#### Normal updates
 
-独自ドメインは当面使いません。将来使う場合は、Vercel プロジェクトの **Domains** から追加し、`lib/site.mjs` の `SITE_URL` と `sitemap.xml`、`robots.txt` の URL もドメイン側へ差し替えてください。
+Run `vercel deploy --prod` from the repository root to deploy. Pushing to `main` does not deploy automatically.
 
-### ローカル確認
+No custom domain is used for now. If one is used in the future, add it from the Vercel project's **Domains** and also replace the URLs in `SITE_URL` in `lib/site.mjs`, `sitemap.xml`, and `robots.txt` with the domain side.
+
+### Local preview
 
 ```bash
 python3 -m http.server 8000
-# http://localhost:8000 を開く
+# Open http://localhost:8000
 ```
 
-### テスト
+### Tests
 
 ```bash
-npm test        # 短縮リンク設定・テーマロジック・ページ構造の単体テスト
-npm run check   # 静的確認（構文・内部リンク・秘密情報パターン）
+npm test        # Unit tests for short-link config, theme logic, and page structure
+npm run check   # Static checks (syntax, internal links, secret patterns)
 ```
 
-### コード整形
+### Formatting
 
-整形基準は Prettier（デフォルト設定、`.prettierrc.json`）です。
+Formatting follows Prettier (default settings, `.prettierrc.json`).
 
-## 📁 ファイル構成
+## 📁 File layout
 
 ```
-index.html          トップページ（全セクション）
-404.html            404ページ
-css/style.css       スタイル（層構成、ダーク / ライトの2テーマ）
-js/common.js        共通土台（テーマ切替 / 招待リンクコピー / スクロール表示 / 年表示 / 夜の海テーマの演出）
-lib/site.mjs        サイト共通の URL・名称と短縮リンクの正本リスト
-lib/theme.mjs       テーマ初期化・切り替えの純粋ロジック（テスト対象）
-assets/images/      ヒーロー・連携セクションのイラスト（WebP）
-favicon.svg         三日月ファビコン
+index.html          Top page (all sections)
+404.html            404 page
+css/style.css       Styles (layered structure, dark/light themes)
+js/common.js        Shared foundation (theme toggle / invite link copy / scroll reveal / year display / night-sea theme effects)
+lib/site.mjs        Canonical list of site URLs, names, and short links
+lib/theme.mjs       Pure logic for theme initialization/switching (tested)
+assets/images/      Illustrations for hero/link sections (WebP)
+favicon.svg         Crescent moon favicon
 robots.txt / sitemap.xml
-tests/              node:test による単体テスト
-scripts/check.mjs   静的確認（構文・内部リンク・sitemap・秘密情報パターン）
-vercel.json         短縮リンク（/discord /x /note）+ セキュリティヘッダー + キャッシュ
+tests/              Unit tests with node:test
+scripts/check.mjs   Static checks (syntax, internal links, sitemap, secret patterns)
+vercel.json         Short links (/discord /x /note) + security headers + cache
 ```
 
-## 🔗 関連
+## 🔗 Links
 
-- 公式サイト: [mabusaba.vercel.app](https://mabusaba.vercel.app/)
-- Discord招待: [discord.gg/GKkW4wCAVp](https://discord.gg/GKkW4wCAVp)（短縮: [mabusaba.vercel.app/discord](https://mabusaba.vercel.app/discord)）
-- 公式X: [@mabu_saba](https://x.com/mabu_saba)（短縮: [mabusaba.vercel.app/x](https://mabusaba.vercel.app/x)）
-- 公式note: [note.com/mabu_saba](https://note.com/mabu_saba)（短縮: [mabusaba.vercel.app/note](https://mabusaba.vercel.app/note)、開設後に有効）
+- Official site: [mabusaba.vercel.app](https://mabusaba.vercel.app/)
+- Discord invite: [discord.gg/GKkW4wCAVp](https://discord.gg/GKkW4wCAVp) (short: [mabusaba.vercel.app/discord](https://mabusaba.vercel.app/discord))
+- Official X: [@mabu_saba](https://x.com/mabu_saba) (short: [mabusaba.vercel.app/x](https://mabusaba.vercel.app/x))
+- Official note: [note.com/mabu_saba](https://note.com/mabu_saba) (short: [mabusaba.vercel.app/note](https://mabusaba.vercel.app/note), active after opening)
+
+## License
+
+MIT — see [LICENSE](LICENSE).

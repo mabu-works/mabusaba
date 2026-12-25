@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### 追加
+
+- README・CONTRIBUTING・SECURITYを英日二本立てにした（README.md / README.ja.md 等）。
+
 ### 修正
 
 - 404ページのCSS・JavaScript参照を絶対パスにした。従来は相対パスのため、深い階層のURLで404が表示されると資産が読めなかった（トップページも絶対パスへ統一）。
